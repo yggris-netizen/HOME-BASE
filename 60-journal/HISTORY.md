@@ -42,3 +42,9 @@ updated: 2026-12-11
 - Файлы: `10-notes/ai-providers-setup.md`, `_archive/2026-12-11/inbox/ai-providers-setup.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
 - Решения: Справочник провайдеров ИИ сохранён в `10-notes/` без секретов.
 - Открыто: Заполнить реальные значения ключей в `.env.local` локально.
+
+## 2026-12-11 14:51 — Gemini — Ключи ИИ заполнены и проверен Ollama
+- Сделано: Подтверждено заполнение ключей в `.env.local`; проверены модели Ollama (`qwen2.5-coder:7b`, `deepseek-r1:7b`, `nomic-embed-text:latest`, `akdengi/saiga-llama3-8b:latest`); обновлён `STATE.md`.
+- Файлы: `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Секреты остаются локально в `.env.local` и не попадают в Git или вывод.
+- Открыто: Зафиксировать изменения в Git (`git commit`) или обновить `20-maps/MOC-home.md`.

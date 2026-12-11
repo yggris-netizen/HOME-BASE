@@ -48,3 +48,15 @@ updated: 2026-12-11
 - Файлы: `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
 - Решения: Секреты остаются локально в `.env.local` и не попадают в Git или вывод.
 - Открыто: Зафиксировать изменения в Git (`git commit`) или обновить `20-maps/MOC-home.md`.
+
+## 2026-12-11 14:54 — Gemini — Игнорирование .env.local и обновление MOC-home
+- Сделано: В `.gitignore` добавлены правила `.env`, `.env.*`, `!.env.example`; обновлена карта `20-maps/MOC-home.md`; проверены `build_index.py` и `lint.py`.
+- Файлы: `.gitignore`, `20-maps/MOC-home.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Файлы `.env.local` игнорируются Git; карта `MOC-home.md` связана с контекстом, проверенными заметками и журналом.
+- Открыто: Закоммитить и отправить изменения на GitHub.
+
+## 2026-12-11 14:54 — Gemini — Игнорирование .env.local и обновление MOC-home
+- Сделано: В `.gitignore` добавлены правила `.env`, `.env.*`, `!.env.example`; обновлена карта `20-maps/MOC-home.md`; проверены `build_index.py` и `lint.py`.
+- Файлы: `.gitignore`, `20-maps/MOC-home.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Файлы `.env.local` игнорируются Git; карта `MOC-home.md` связана с контекстом, проверенными заметками и журналом.
+- Открыто: Закоммитить и отправить изменения на GitHub.

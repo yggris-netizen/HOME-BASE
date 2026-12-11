@@ -1,18 +1,28 @@
----
+﻿---
 type: moc
 description: Главная карта хранилища — точка входа для человека и ИИ
 status: verified
 author: human
 created: 2026-12-11
 updated: 2026-12-11
+review: 2026-12-18
+sources:
+  - "00-context/STACK.md"
+  - "00-context/STATE.md"
 ---
-# Главная
+# MOC-home
 
-- Состояние: [[STATE]] · Окружение: [[STACK]] · Индекс: [[INDEX]]
-- Журнал агентов: [[HISTORY]]
+Главная карта хранилища `E:\HOME-BASE`.
 
-## Области
-- (добавляй сюда ссылки на MOC по темам)
+## Контекст и правила
+- [[AGENTS]]
+- [[00-context/STACK|STACK]]
+- [[00-context/STATE|STATE]]
+- [[00-context/INDEX|INDEX]]
 
-## Проекты
-- (ссылки на 30-projects/<slug>/README)
+## Заметки
+- [[10-notes/home-base-setup|home-base-setup]]
+- [[10-notes/ai-providers-setup|ai-providers-setup]]
+
+## Журнал
+- [[60-journal/HISTORY|HISTORY]]

@@ -7,13 +7,14 @@ updated: 2026-12-11
 ---
 # INDEX
 
-Заметок: 5. Обновлено: 2026-12-11.
+Заметок: 6. Обновлено: 2026-12-11.
 
 ## 00-context
 - [[00-context/STACK|STACK]] — Железо, ОС, инструменты, языки и предпочтения пользователя (note, draft)
 - [[00-context/STATE|STATE]] — Текущее состояние: фокус, задачи, блокеры, следующий шаг (перезаписывается в конце каждой сессии) (note, verified)
 
 ## 10-notes
+- [[10-notes/ai-providers-setup|ai-providers-setup]] — Справочник переменных окружения и эндпоинтов облачных и локальных провайдеров ИИ (tool, verified)
 - [[10-notes/home-base-setup|home-base-setup]] — Базовая конфигурация и окружение хранилища HOME-BASE (note, verified)
 
 ## 20-maps

@@ -30,3 +30,15 @@ updated: 2026-12-11
 - Файлы: `00-context/STACK.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
 - Решения: Удалённый репозиторий привязан по HTTPS к `yggris-netizen/HOME-BASE.git`.
 - Открыто: Выполнить `git push -u origin master` и продолжить наполнение заметок.
+
+## 2026-12-11 14:31 — Gemini — Настройка ключей ИИ и Ollama
+- Сделано: Создан неиндексируемый `.env.local` для OpenRouter, Gemini, Groq, Mistral AI, SambaNova, AiHubMix и Ollama; обновлён `00-context/STACK.md`; создан черновик `inbox/ai-providers-setup.md`.
+- Файлы: `.gitignore`, `.env.local`, `00-context/STACK.md`, `inbox/ai-providers-setup.md`, `00-context/STATE.md`, `60-journal/HISTORY.md`
+- Решения: Секреты хранятся только в `.env.local` (исключён из Git).
+- Открыто: Подтвердить перенос `inbox/ai-providers-setup.md` в `10-notes/`.
+
+## 2026-12-11 14:32 — Gemini — Перенос заметки о провайдерах ИИ в 10-notes
+- Сделано: Заметка `10-notes/ai-providers-setup.md` переведена в `verified`, черновик перенесён в `_archive/2026-12-11/inbox/`, обновлён `00-context/STATE.md`, проверены `build_index.py` и `lint.py`.
+- Файлы: `10-notes/ai-providers-setup.md`, `_archive/2026-12-11/inbox/ai-providers-setup.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Справочник провайдеров ИИ сохранён в `10-notes/` без секретов.
+- Открыто: Заполнить реальные значения ключей в `.env.local` локально.

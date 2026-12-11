@@ -8,19 +8,20 @@ updated: 2026-12-11
 # STATE
 
 ## Фокус
-- База HOME-BASE развёрнута, проверена и привязана к удалённому репозиторию Git.
+- Настроена инфраструктура ключей облачных провайдеров ИИ и локального Ollama в `E:\HOME-BASE`, заметка проверена.
 
 ## Активные задачи
 - [x] Заполнить `00-context/STACK.md`
 - [x] Включить core-плагин «Шаблоны», папка `_system/templates`
-- [x] Инициализировать Git-репозиторий в `E:\HOME-BASE` (`yggris-netizen`)
-- [ ] Отправить ветку в `origin` (`git push`) и наполнить `10-notes/` / `20-maps/MOC-home.md`
+- [x] Инициализировать Git-репозиторий и подключить `origin` (`yggris-netizen`)
+- [x] Подготовить `.env.local` для облачных ИИ и Ollama
+- [x] Перенести `ai-providers-setup.md` в `10-notes/` (`verified`)
 
 ## Блокеры
 - нет
 
 ## Следующий шаг
-- Отправить ветку `master` в `origin` и продолжить наполнение заметок и карты `20-maps/MOC-home.md`.
+- Заполнить реальные значения ключей в `.env.local` локально и при необходимости обновить `20-maps/MOC-home.md` или сделать коммит.
 
 ## Последняя сессия
-- 2026-12-11 — добавлен remote `origin` (`https://github.com/yggris-netizen/HOME-BASE.git`), обновлены STACK, STATE и HISTORY.
+- 2026-12-11 — заметка `10-notes/ai-providers-setup.md` переведена в `verified`, черновик перенесён в `_archive/`.

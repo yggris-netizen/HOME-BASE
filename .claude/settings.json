@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./_private/**)",
+      "Read(./_archive/**)",
+      "Read(./_system/assets/**)",
+      "Read(./.obsidian/**)"
+    ]
+  }
+}

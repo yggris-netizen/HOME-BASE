@@ -1,0 +1,6 @@
+﻿.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+_private/
+__pycache__/
+*.py[cod]

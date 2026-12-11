@@ -1,0 +1,20 @@
+---
+type: note
+description: Журнал сессий ИИ-агентов (только дописывается)
+status: verified
+author: human
+updated: 2026-12-11
+---
+# HISTORY
+
+## 2026-12-11 — setup — каркас HOME-BASE
+- Сделано: создан каркас хранилища, AGENTS.md, GEMINI.md, CLAUDE.md, скрипты index/lint.
+- Файлы: весь каркас.
+- Решения: единые правила в AGENTS.md; ИИ пишет свободно только в inbox/, STATE, HISTORY.
+- Открыто: заполнить STACK.
+
+## 2026-12-11 14:22 — Gemini — Запуск HOME-BASE и проверка окружения
+- Сделано: Проверены плагины/шаблоны Obsidian и версии Python/VS Code; заполнен `00-context/STACK.md`; создан и переведён в `10-notes/home-base-setup.md` (`verified`) первый конспект конфигурации.
+- Файлы: `00-context/STACK.md`, `10-notes/home-base-setup.md`, `_archive/2026-12-11/inbox/home-base-setup.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Для запуска скриптов использовать `py -3.11`; `E:\HOME-BASE` пока без `.git`.
+- Открыто: Инициализировать Git-репозиторий для аккаунта `yggris-netizen`.

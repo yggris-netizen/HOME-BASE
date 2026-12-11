@@ -24,3 +24,9 @@ updated: 2026-12-11
 - Файлы: `.gitignore`, `00-context/STACK.md`, `00-context/STATE.md`, `60-journal/HISTORY.md`
 - Решения: Исключены из Git `.obsidian/workspace*.json`, `.obsidian/cache/`, `_private/` и `__pycache__/`.
 - Открыто: нет
+
+## 2026-12-11 14:27 — Gemini — Подключение remote origin
+- Сделано: Добавлен remote `origin` (`https://github.com/yggris-netizen/HOME-BASE.git`), обновлены `STACK.md` и `STATE.md`.
+- Файлы: `00-context/STACK.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Удалённый репозиторий привязан по HTTPS к `yggris-netizen/HOME-BASE.git`.
+- Открыто: Выполнить `git push -u origin master` и продолжить наполнение заметок.

@@ -16,7 +16,7 @@ updated: 2026-12-11
 - Редактор: VS Code (x64)
 - ИИ: Gemini CLI, Claude
 - Python: 3.11.9 (`py -3.11`), также установлен Python 3.13
-- Git: аккаунт `yggris-netizen` (`yggris@gmail.com`), репозиторий в `E:\HOME-BASE` инициализирован (ветка `master`)
+- Git: аккаунт `yggris-netizen` (`yggris@gmail.com`), репозиторий в `E:\HOME-BASE` инициализирован (ветка `master`), remote `origin`: `https://github.com/yggris-netizen/HOME-BASE.git`
 
 ## Предпочтения
 - Ответы по-русски, коротко.

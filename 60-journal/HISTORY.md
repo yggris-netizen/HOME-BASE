@@ -18,3 +18,9 @@ updated: 2026-12-11
 - Файлы: `00-context/STACK.md`, `10-notes/home-base-setup.md`, `_archive/2026-12-11/inbox/home-base-setup.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
 - Решения: Для запуска скриптов использовать `py -3.11`; `E:\HOME-BASE` пока без `.git`.
 - Открыто: Инициализировать Git-репозиторий для аккаунта `yggris-netizen`.
+
+## 2026-12-11 14:24 — Gemini — Инициализация Git-репозитория
+- Сделано: Создан `.gitignore`, инициализирован Git-репозиторий (`yggris-netizen`), выполнен первый коммит (25 файлов).
+- Файлы: `.gitignore`, `00-context/STACK.md`, `00-context/STATE.md`, `60-journal/HISTORY.md`
+- Решения: Исключены из Git `.obsidian/workspace*.json`, `.obsidian/cache/`, `_private/` и `__pycache__/`.
+- Открыто: нет

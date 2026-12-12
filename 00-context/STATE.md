@@ -1,28 +1,27 @@
-﻿---
+---
 type: note
 description: Текущее состояние: фокус, задачи, блокеры, следующий шаг (перезаписывается в конце каждой сессии)
-status: verified
+status: draft
 author: ai
+created: 2026-12-12
 updated: 2026-12-12
+review: false
 ---
+
 # STATE
 
 ## Фокус
-- Работа с хранилищем `HOME-BASE` (`E:\HOME-BASE`) и инициализация проекта `HB-MCP-server` в `30-projects/HB-MCP-server/README.md`.
+* Зафиксирована документация по проекту excel-razor в 30-projects/excel-razor/README.md и 10-notes/excel-razor-portable-and-engine.md.
 
 ## Активные задачи
-- [x] Заполнить `00-context/STACK.md`
-- [x] Включить core-плагин «Шаблоны», папка `_system/templates`
-- [x] Инициализировать Git-репозиторий и подключить `origin` (`yggris-netizen`)
-- [x] Подготовить `.env.local` и заполнить ключи облачных ИИ / Ollama
-- [x] Перенести `ai-providers-setup.md` в `10-notes/` (`verified`) и обновить `20-maps/MOC-home.md`
-- [ ] Определить `tools`, `resources`, `prompts` и транспорт для `30-projects/HB-MCP-server/` и зафиксировать изменения в Git
-
-## Блокеры
-- нет
+* [x] Записаны 30-projects/excel-razor/README.md и 10-notes/excel-razor-portable-and-engine.md (status: verified)
+* [ ] Обновить scripts/build_portable_usb.ps1 и прогнать pytest в C:\Users\yggri\Projects\excel-razor",
+    ",
+    
+* Нет.
 
 ## Следующий шаг
-- Уточнить архитектуру `HB-MCP-server` (транспорт, набор инструментов/ресурсов и расположение кода) и сделать коммит изменений в Git.
+* Обновить scripts/build_portable_usb.ps1 с копированием DLLs, 	cl\tk8.6, openpyxl и et_xmlfile через obocopy.
 
 ## Последняя сессия
-- 2026-12-12 — создан черновик `30-projects/HB-MCP-server/README.md` и добавлена ссылка в `20-maps/MOC-home.md`.
+* 2026-12-12 — добавлена документация по excel-razor в E:\HOME-BASE, обновлены STATE.md и HISTORY.md.

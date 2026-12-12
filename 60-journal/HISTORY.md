@@ -101,3 +101,9 @@ uff check и pytest (34 passed, 1 skipped), настроен %APPDATA%\Claude\cl
 - Файлы: 30-projects/excel-razor/README.md, 10-notes/excel-razor-portable-and-engine.md,  0-context/STATE.md, 60-journal/HISTORY.md.
 - Решения: зафиксировать excel-razor как детерминированный инструмент без LLM и с изоляцией сессии на G:\ExcelRazorPortable.
 - Открыто: обновление scripts/build_portable_usb.ps1 и прогон pytest.
+
+## 2026-12-12 13:18 — gemini — проверка USB-сборки excel-razor и обновление журнала
+- Сделано: обновлены scripts/build_portable_usb.ps1, проверены pytest (32 passed), запуск GUI и сохранение .xlsx с G:\ExcelRazorPortable, обновлены STATE.md и HISTORY.md.
+- Файлы:  0-context/STATE.md, 60-journal/HISTORY.md,  0-context/INDEX.md, C:\Users\yggri\Projects\excel-razor\scripts\build_portable_usb.ps1.
+- Решения: использовать obocopy для сборки портативного пакета G:\ExcelRazorPortable с изоляцией PYTHONHOME и 	emp_session.
+- Открыто: фиксация финального коммита в репозитории C:\Users\yggri\Projects\excel-razor.

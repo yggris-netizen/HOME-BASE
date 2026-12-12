@@ -11,17 +11,18 @@ review: false
 # STATE
 
 ## Фокус
-* Зафиксирована документация по проекту excel-razor в 30-projects/excel-razor/README.md и 10-notes/excel-razor-portable-and-engine.md.
+* Проверен автономный запуск GUI и сохранение `.xlsx` отчёта с `G:\ExcelRazorPortable`, зафиксирована документация `excel-razor` в `E:\HOME-BASE`.
 
 ## Активные задачи
-* [x] Записаны 30-projects/excel-razor/README.md и 10-notes/excel-razor-portable-and-engine.md (status: verified)
-* [ ] Обновить scripts/build_portable_usb.ps1 и прогнать pytest в C:\Users\yggri\Projects\excel-razor",
-    ",
-    
+* [x] Записаны `30-projects/excel-razor/README.md` и `10-notes/excel-razor-portable-and-engine.md` (`status: verified`)
+* [x] Обновлён `scripts/build_portable_usb.ps1`, пройдены 32 теста `pytest`, проверены GUI и сохранение `.xlsx` на `G:\ExcelRazorPortable`
+* [ ] Зафиксировать финальный релизный коммит в `C:\Users\yggri\Projects\excel-razor`
+
+## Блокеры
 * Нет.
 
 ## Следующий шаг
-* Обновить scripts/build_portable_usb.ps1 с копированием DLLs, 	cl\tk8.6, openpyxl и et_xmlfile через obocopy.
+* Зафиксировать изменения в репозитории `C:\Users\yggri\Projects\excel-razor` после проверки сборки и отчёта.
 
 ## Последняя сессия
-* 2026-12-12 — добавлена документация по excel-razor в E:\HOME-BASE, обновлены STATE.md и HISTORY.md.
+* 2026-12-12 — обновлены `STATE.md` и `HISTORY.md`, проверена работа GUI и выгрузка `.xlsx` с `G:\ExcelRazorPortable`, пересобран индекс.

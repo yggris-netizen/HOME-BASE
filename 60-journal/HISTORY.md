@@ -60,3 +60,15 @@ updated: 2026-12-11
 - Файлы: `.gitignore`, `20-maps/MOC-home.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
 - Решения: Файлы `.env.local` игнорируются Git; карта `MOC-home.md` связана с контекстом, проверенными заметками и журналом.
 - Открыто: Закоммитить и отправить изменения на GitHub.
+
+## 2026-12-11 14:57 — Gemini — Закрытие сессии
+- Сделано: Подтверждено закрытие сессии, обновлён `00-context/STATE.md`, проверены индекс и `lint.py`.
+- Файлы: `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Сессия закрыта без изменений в файлах ключей.
+- Открыто: Наполнение новых заметок и проектов в следующих сессиях.
+
+## 2026-12-12 03:43 — Gemini — Инициализация проекта HB-MCP-server в HOME-BASE
+- Сделано: Создан `30-projects/HB-MCP-server/README.md`, добавлен раздел проектов в `20-maps/MOC-home.md`, обновлён `00-context/STATE.md`.
+- Файлы: `30-projects/HB-MCP-server/README.md`, `20-maps/MOC-home.md`, `00-context/STATE.md`, `00-context/INDEX.md`, `60-journal/HISTORY.md`
+- Решения: Проект `HB-MCP-server` заведён в `30-projects/HB-MCP-server/` и связан с главной картой `MOC-home.md`.
+- Открыто: Определить детали реализации `HB-MCP-server` и выполнить `git commit` / `git push`.

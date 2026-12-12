@@ -26,3 +26,6 @@ sources:
 
 ## Журнал
 - [[60-journal/HISTORY|HISTORY]]
+
+## Проекты
+- [[30-projects/HB-MCP-server/README|HB-MCP-server]]

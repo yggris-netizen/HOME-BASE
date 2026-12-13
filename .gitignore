@@ -11,3 +11,7 @@ __pycache__/
 _archive/
 .obsidian/workspace*.json
 .trash/
+_system/cache/
+.lock
+30-projects/*/*/.lock
+_system/build/logs/

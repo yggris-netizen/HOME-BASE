@@ -1,8 +1,7 @@
 ---
 type: note
 description: Журнал сессий ИИ-агентов (только дописывается)
-status: verified
-author: human
+status: verified`nauthor: human
 updated: 2026-12-11
 ---
 # HISTORY
@@ -82,38 +81,38 @@ updated: 2026-12-11
 - Сделано: Приведены в порядок src/hb_mcp/config.py и атомарная запись в src/hb_mcp/vault/writer.py (устранён [WinError 17] при междисковом переносе), пройдены 
 ruff format, 
 ruff check и pytest (34 passed, 1 skipped), настроен %APPDATA%\Claude\claude_desktop_config.json, проверены STDIO-handshake (initialize, server_status, self_check) и журнал audit.jsonl, сохранён черновик в inbox/2026-12-12-hb-mcp-server-session-summary.md.
-- Файлы:  0-context/STATE.md, 60-journal/HISTORY.md, inbox/2026-12-12-hb-mcp-server-session-summary.md
+- Файлы: `00-context/STATE.md, 60-journal/HISTORY.md, inbox/2026-12-12-hb-mcp-server-session-summary.md
 - Решения: Локальный hb-mcp-server работает по STDIO с Claude Desktop; для веб-чатов ChatGPT, DeepSeek и Gemini прямой локальный STDIO не применяется, требуются удалённый HTTPS-транспорт/коннекторы или локальные MCP-клиенты с учётом ограничений платформ.
 - Открыто: Живая проверка вызовов и двухфазной записи в перезапущенном Claude Desktop и при необходимости перенос/оформление документации в 30-projects/hb-mcp-server/.
 ## 2026-12-12 — Перенос заметки сессии в 30-projects и обновление документации проекта
-- Сделано: Выполнен двухфазный перенос (plan -> pply с confirm=true) черновика inbox/2026-12-12-hb-mcp-server-session-summary.md в 30-projects/hb-mcp-server/03-session-8-and-clients.md, добавлена ссылка в README.md проекта, обновлены  0-context/STATE.md и 60-journal/HISTORY.md, пересобран  0-context/INDEX.md и проверен lint.py (0 ошибок, 0 предупреждений).
-- Файлы: 30-projects/hb-mcp-server/03-session-8-and-clients.md, 30-projects/hb-mcp-server/README.md,  0-context/STATE.md, 60-journal/HISTORY.md,  0-context/INDEX.md
+- Сделано: Выполнен двухфазный перенос (plan -> pply с confirm=true) черновика inbox/2026-12-12-hb-mcp-server-session-summary.md в 30-projects/hb-mcp-server/03-session-8-and-clients.md, добавлена ссылка в README.md проекта, обновлены `00-context/STATE.md и 60-journal/HISTORY.md, пересобран `00-context/INDEX.md и проверен lint.py (0 ошибок, 0 предупреждений).
+- Файлы: 30-projects/hb-mcp-server/03-session-8-and-clients.md, 30-projects/hb-mcp-server/README.md, `00-context/STATE.md, 60-journal/HISTORY.md, `00-context/INDEX.md
 - Решения: Итоговая заметка Этапа 8 и матрицы совместимости клиентов зафиксирована в проектной папке 30-projects/hb-mcp-server/; локальный STDIO используется для Claude Desktop, а для веб-чатов ChatGPT, DeepSeek и Gemini требуется отдельный удалённый HTTPS-подход.
 - Открыто: Живая проверка вызовов и двухфазной записи в перезапущенном Claude Desktop с контролем записей operation_id в audit.jsonl.
 ## 2026-12-12 12:40 — ai — Документирование реализации RelayForge в HOME-BASE
-- Сделано: созданы 30-projects/relayforge/README.md и заметки 10-notes/relayforge-architecture-and-routing.md, 10-notes/relayforge-implementation-log.md (status: verified); прежние черновики из inbox/ перенесены в _archive/2026-12-12/inbox/; обновлён  0-context/STATE.md.
-- Файлы: 30-projects/relayforge/README.md, 10-notes/relayforge-architecture-and-routing.md, 10-notes/relayforge-implementation-log.md,  0-context/STATE.md, 60-journal/HISTORY.md, _archive/2026-12-12/inbox/*.
+- Сделано: созданы 30-projects/relayforge/README.md и заметки 10-notes/relayforge-architecture-and-routing.md, 10-notes/relayforge-implementation-log.md (status: verified); прежние черновики из inbox/ перенесены в _archive/2026-12-12/inbox/; обновлён `00-context/STATE.md.
+- Файлы: 30-projects/relayforge/README.md, 10-notes/relayforge-architecture-and-routing.md, 10-notes/relayforge-implementation-log.md, `00-context/STATE.md, 60-journal/HISTORY.md, _archive/2026-12-12/inbox/*.
 - Решения: заметки переведены в status: verified с сохранением пометок о непроверенных деталях (
 runner.py с OpenRouter и шаблоны).
 - Открыто: проверка core/rrunner.py и shared/templates/project.yaml.tmpl в C:\Projects\RelayForge.
 
 ## 2026-12-12 12:51 — gemini — документация excel-razor в HOME-BASE
 - Сделано: записаны обзор проекта и заметка об автономной USB-сборке и сверке excel-razor.
-- Файлы: 30-projects/excel-razor/README.md, 10-notes/excel-razor-portable-and-engine.md,  0-context/STATE.md, 60-journal/HISTORY.md.
+- Файлы: 30-projects/excel-razor/README.md, 10-notes/excel-razor-portable-and-engine.md, `00-context/STATE.md, 60-journal/HISTORY.md.
 - Решения: зафиксировать excel-razor как детерминированный инструмент без LLM и с изоляцией сессии на G:\ExcelRazorPortable.
 - Открыто: обновление scripts/build_portable_usb.ps1 и прогон pytest.
 
 ## 2026-12-12 13:18 — gemini — проверка USB-сборки excel-razor и обновление журнала
 - Сделано: обновлены scripts/build_portable_usb.ps1, проверены pytest (32 passed), запуск GUI и сохранение .xlsx с G:\ExcelRazorPortable, обновлены STATE.md и HISTORY.md.
-- Файлы:  0-context/STATE.md, 60-journal/HISTORY.md,  0-context/INDEX.md, C:\Users\yggri\Projects\excel-razor\scripts\build_portable_usb.ps1.
+- Файлы: `00-context/STATE.md, 60-journal/HISTORY.md, `00-context/INDEX.md, C:\Users\yggri\Projects\excel-razor\scripts\build_portable_usb.ps1.
 - Решения: использовать 
-obocopy для сборки портативного пакета G:\ExcelRazorPortable с изоляцией PYTHONHOME и 	emp_session.
+obocopy для сборки портативного пакета G:\ExcelRazorPortable с изоляцией PYTHONHOME и `temp_session.
 - Открыто: фиксация финального коммита в репозитории C:\Users\yggri\Projects\excel-razor.
 
 ## 2026-12-12 15:45 — ai — Документирование news_agent (Геополитрук)
 - Сделано: Создан обзор проекта 
 ews_agent и обновлено текущее состояние STATE.md.
-- Файлы: 30-projects/news_agent/README.md,  0-context/STATE.md.
+- Файлы: 30-projects/news_agent/README.md, `00-context/STATE.md.
 - Решения: Формат документа проекта приведён к стандарту HOME-BASE.
 - Открыто: Ожидается результат lint.py и обновление INDEX.md.
 

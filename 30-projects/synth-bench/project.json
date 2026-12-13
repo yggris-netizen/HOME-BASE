@@ -1,0 +1,36 @@
+{
+  "id": "synth-bench",
+  "name": "Synthetic Context & Model Swap Benchmark",
+  "status": "active",
+  "default_sub": "runner",
+  "subprojects": [
+    "runner"
+  ],
+  "baseline": {
+    "version": 0,
+    "sha256": "",
+    "approved_by": null,
+    "approved_at": null
+  },
+  "benchmark_policy": {
+    "models_under_test": [
+      "Qwen",
+      "DeepSeek",
+      "Gemini",
+      "Claude",
+      "ChatGPT"
+    ],
+    "session_lifecycle": [
+      "open_session_load_context",
+      "execute_task_step",
+      "swap_model_or_compact",
+      "write_handoff_and_state",
+      "close_session_commit"
+    ],
+    "token_estimation": {
+      "chars_per_token_ru_code_mix": 2.6,
+      "target_savings_vs_full_dump_pct": 65,
+      "max_context_chars_soft_limit": 4500
+    }
+  }
+}

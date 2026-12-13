@@ -1,4 +1,4 @@
-﻿---
+---
 type: note
 description: Базовая конфигурация и окружение хранилища HOME-BASE
 status: verified

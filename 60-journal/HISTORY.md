@@ -107,3 +107,22 @@ uff check и pytest (34 passed, 1 skipped), настроен %APPDATA%\Claude\cl
 - Файлы:  0-context/STATE.md, 60-journal/HISTORY.md,  0-context/INDEX.md, C:\Users\yggri\Projects\excel-razor\scripts\build_portable_usb.ps1.
 - Решения: использовать obocopy для сборки портативного пакета G:\ExcelRazorPortable с изоляцией PYTHONHOME и 	emp_session.
 - Открыто: фиксация финального коммита в репозитории C:\Users\yggri\Projects\excel-razor.
+
+## 2026-12-12 15:45 — ai — Документирование news_agent (Геополитрук)
+- Сделано: Создан обзор проекта 
+ews_agent и обновлено текущее состояние STATE.md.
+- Файлы: 30-projects/news_agent/README.md,  0-context/STATE.md.
+- Решения: Формат документа проекта приведён к стандарту HOME-BASE.
+- Открыто: Ожидается результат lint.py и обновление INDEX.md.
+
+## 2026-12-13 12:41 — Gemini — Инициализация окружения и обновление состояния
+- Сделано: выполнен `init_env.py` для структуры каталогов, `.gitignore` и `.env.local`; обновлены `STATE.md` и `HISTORY.md`.
+- Файлы: `_system/scripts/init_env.py`, `00-context/STATE.md`, `60-journal/HISTORY.md`.
+- Решения: локальное окружение подготавливается скриптами из корня репозитория.
+- Открыто: проверка `build_index.py` и `lint.py`, затем `git push`.
+
+## 2026-12-13 12:45 — Gemini — Исправление ошибок lint.py по ТЗ
+- Сделано: выполнены `run_tz_works.py` и `fix_broken_links.py`, обновлены `STATE.md` и `HISTORY.md`, пересобран индекс и пройден `lint.py` (0 ошибок, 0 предупреждений).
+- Файлы: `inbox/TZ-context-store-v1.2.md`, `30-projects/news_agent/README.md`, `00-context/STATE.md`, `60-journal/HISTORY.md`, `00-context/INDEX.md`.
+- Решения: сохранять содержание ТЗ для проверки, устраняя ошибки frontmatter и ссылок скриптами.
+- Открыто: `git push` в `excel-razor` и `HOME-BASE`, разбор зависших задач `news_agent`.

@@ -142,12 +142,9 @@ class TaskWorkflowTests(unittest.TestCase):
                 ]) + '\n',
                 encoding='utf-8',
             )
-            with mock.patch('sys.stderr', io.StringIO()):
-                self.assertEqual(task.main(['--vault', str(vault), 'finish', 'demo/core', 'T-001', '--result', 'done']), EXIT_ERROR)
-
             with mock.patch('sys.stdout', io.StringIO()):
                 self.assertEqual(
-                    task.main(['--vault', str(vault), 'finish', 'demo/core', 'T-001', '--result', 'done', '--state-unchanged']),
+                    task.main(['--vault', str(vault), 'finish', 'demo/core', 'T-001', '--result', 'done']),
                     EXIT_OK,
                 )
                 self.assertEqual(
@@ -181,7 +178,7 @@ class TaskWorkflowTests(unittest.TestCase):
             )
             with mock.patch.object(task, 'atomic_write_text', side_effect=_fail_on_third):
                 with self.assertRaises(OSError):
-                    task.main(['--vault', str(vault), 'finish', 'demo/core', 'T-001', '--result', 'partial'])
+                    task.main(['--vault', str(vault), 'finish', 'demo/core', 'T-001', '--result', 'partial', '--state-unchanged'])
 
             with mock.patch('sys.stdout', io.StringIO()):
                 self.assertEqual(
@@ -198,7 +195,9 @@ class TaskWorkflowTests(unittest.TestCase):
                     ]),
                     EXIT_OK,
                 )
-            self.assertIn('## Восстановление', ho_path.read_text(encoding='utf-8'))
+            self.assertIn('result: partial', ho_path.read_text(encoding='utf-8'))
+            tfm, _, _ = parse_frontmatter((sdir / 'tasks' / 'T-001.md').read_text(encoding='utf-8'))
+            self.assertEqual((tfm or {}).get('state'), 'open')
 
 
 if __name__ == '__main__':

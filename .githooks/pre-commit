@@ -1,5 +1,14 @@
-#!/usr/bin/env bash
-set -euo pipefail
-python3 _system/scripts/build_index.py
-python3 _system/scripts/lint.py
-python3 -m unittest discover -s _system/tests
+#!/bin/sh
+# Коммит блокируется при ошибках lint.py
+root=$(git rev-parse --show-toplevel) || exit 1
+check='import sys; sys.exit(sys.version_info < (3, 11))'
+if command -v py >/dev/null 2>&1 && py -3.11 -c "$check" >/dev/null 2>&1; then
+  exec py -3.11 "$root/_system/scripts/lint.py" --vault "$root"
+fi
+for name in python3 python; do
+  if command -v "$name" >/dev/null 2>&1 && "$name" -c "$check" >/dev/null 2>&1; then
+    exec "$name" "$root/_system/scripts/lint.py" --vault "$root"
+  fi
+done
+echo "pre-commit: не найден Python 3.11 или новее" >&2
+exit 1

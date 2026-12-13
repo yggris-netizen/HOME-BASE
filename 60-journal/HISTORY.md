@@ -1,7 +1,8 @@
 ---
 type: note
 description: Журнал сессий ИИ-агентов (только дописывается)
-status: verified`nauthor: human
+status: verified
+author: human
 updated: 2026-12-11
 ---
 # HISTORY
@@ -94,7 +95,7 @@ ruff check и pytest (34 passed, 1 skipped), настроен %APPDATA%\Claude\c
 - Файлы: 30-projects/relayforge/README.md, 10-notes/relayforge-architecture-and-routing.md, 10-notes/relayforge-implementation-log.md, `00-context/STATE.md, 60-journal/HISTORY.md, _archive/2026-12-12/inbox/*.
 - Решения: заметки переведены в status: verified с сохранением пометок о непроверенных деталях (
 runner.py с OpenRouter и шаблоны).
-- Открыто: проверка core/rrunner.py и shared/templates/project.yaml.tmpl в C:\Projects\RelayForge.
+- Открыто: проверка core/runner.py и shared/templates/project.yaml.tmpl в C:\Projects\RelayForge.
 
 ## 2026-12-12 12:51 — gemini — документация excel-razor в HOME-BASE
 - Сделано: записаны обзор проекта и заметка об автономной USB-сборке и сверке excel-razor.
@@ -139,3 +140,15 @@ ews_agent и обновлено текущее состояние STATE.md.
 - Файлы: `_system/build/PROGRESS.md`, `.claude/settings.json`, `.geminiignore`, `00-context/STATE.md`, `60-journal/HISTORY.md`, `00-context/INDEX.md`.
 - Решения: фиксировать прогресс Этапа 0 в `_system/build/PROGRESS.md` и закрыть правила доступа 0.4.
 - Открыто: замер токенов в новой сессии и переход к Этапу 1.
+## 2026-12-13 17:01 — gemini — отработка REVIEW-1.md и фиксация коммитов этапа 0.1
+
+* Сделано: восстановлен `60-journal/HISTORY.md` по шагу 0.3 (оригинал в `_archive/2026-12-13/60-journal/HISTORY.md`), обновлены ссылки в `30-projects/news_agent/README.md`, созданы `30-projects/pdfflow/{README.md,STATE.md}`, таблица переноса вынесена в `_system/build/REPORT.md`, `30-projects/context-store/STATE.md` перенесён в `_archive/2026-12-13/` с переносом фактов в `sub/scripts/STATE.md` и `sub/mcp/STATE.md`, выполнены два коммита (`c91e76d` и `b0486bc`).
+* Файлы: `60-journal/HISTORY.md`, `30-projects/news_agent/README.md`, `30-projects/pdfflow/README.md`, `30-projects/pdfflow/STATE.md`, `00-context/STATE.md`, `_system/build/REPORT.md`, `30-projects/context-store/sub/scripts/STATE.md`, `30-projects/context-store/sub/mcp/STATE.md`.
+* Решения: состав коммитов разделён на инфраструктуру/правила (`c91e76d`) и контекст/проекты/журнал (`b0486bc`) с исключением игнорируемого `_archive` из индекса Git.
+* Открыто: сообщения `lint.py` по `60-journal/HISTORY.md` (`E01`) и синтетическому `30-projects/synth-bench/sub/runner` (`E01`, `E15`); при необходимости — `git push` в удалённый репозиторий.
+
+## 2026-12-13 21:45 — Claude — Приёмка и доработка по REVIEW-3
+- Сделано: исправлены скрипты и pre-commit, тесты 59/59 (Linux); восстановлены факты, правила и удалённые скрипты.
+- Файлы: `_system/scripts/`, `_system/tests/`, `.githooks/pre-commit`, `AGENTS.md`, `00-context/STATE.md`, `30-projects/`.
+- Решения: линия context-store сброшена в version 0 до утверждения человеком.
+- Открыто: проверки на Windows, A9, A22; нужен ли synth-bench.

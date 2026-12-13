@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         [f for f in bdir.rglob("*.md") if f.is_file() and not is_reparse_point(f)],
         key=lambda x: x.relative_to(bdir).as_posix(),
     )
-    digest = compute_baseline_sha256(bdir)
+    digest = compute_baseline_sha256(proj_dir)
 
     print(f"Проект: {args.project}")
     print(f"Новая версия baseline: {next_ver}")

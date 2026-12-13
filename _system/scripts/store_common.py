@@ -54,7 +54,7 @@ SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY")),
     (
         "secret_assign",
-        re.compile(r"\b(?:API_KEY|TOKEN|SECRET)\b\s*[:=]\s*['\"]?(?=[A-Za-z0-9_-]{16,})(?=.*[0-9])[A-Za-z0-9_-]{16,}"),
+        re.compile(r"(?:API_KEY|TOKEN|SECRET)['\"]?\s*[:=]\s*['\"]?(?=[A-Za-z_-]*[0-9])[A-Za-z0-9_-]{16,}"),
     ),
 ]
 
@@ -235,7 +235,7 @@ def parse_frontmatter(raw_text: str) -> tuple[dict[str, object] | None, str, str
     body = "\n".join(lines[end_idx + 1 :])
     for req_field in ("type", "description", "status", "author"):
         if req_field not in fm:
-            return None, body, f"E01: отсутствует обязательное поле {req_field}"
+            return None, body, f"E02: отсутствует обязательное поле {req_field}"
         val = fm[req_field]
         if not isinstance(val, str) or val.strip() == "":
             return None, body, f"E02: пустое обязательное поле {req_field}"
@@ -274,6 +274,94 @@ def compute_baseline_sha256(project_dir: Path) -> str:
         h.update(content.encode("utf-8"))
         h.update(b"\x00")
     return h.hexdigest()
+
+
+def read_text_safe(path: Path) -> str | None:
+    """Текст файла в UTF-8 или None, если файл не читается как UTF-8."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        return None
+
+
+def iter_files(root: Path, base: Path | None = None) -> Iterator[Path]:
+    """Файлы под root в стабильном порядке. Запрещённые пути и ссылки отсекаются по имени."""
+    base = base or root
+    try:
+        names = sorted(os.listdir(root))
+    except OSError:
+        return
+    for name in names:
+        path = root / name
+        rel = path.relative_to(base).as_posix()
+        if is_forbidden_rel_path(rel) or is_reparse_point(path):
+            continue
+        if path.is_dir():
+            yield from iter_files(path, base)
+        elif path.is_file():
+            yield path
+
+
+def is_none_line(line: str) -> bool:
+    return line.strip().lstrip("-").strip().rstrip(".").lower() in {"нет", "none", "—"}
+
+
+def parse_sections(body: str) -> list[tuple[str, list[str]]]:
+    sections: list[tuple[str, list[str]]] = []
+    for line in normalize_text(body).split("\n"):
+        if line.startswith("## "):
+            sections.append((line.strip(), []))
+        elif sections:
+            sections[-1][1].append(line)
+    return sections
+
+
+VERDICT_RE = re.compile(r"^-\s+([IN][0-9]+)\s*:\s*(ok|отклонение|нужно решение)\s+[—–-]\s+(\S.*)$")
+
+
+def parse_verdict(line: str) -> tuple[str, str, str] | None:
+    """Строка сверки -> (пункт, вердикт, доказательство)."""
+    m = VERDICT_RE.match(line.strip())
+    if not m or is_none_line(m.group(3)):
+        return None
+    return m.group(1), m.group(2), m.group(3).strip()
+
+
+def charter_items(body: str) -> dict[str, str]:
+    """Пункты CHARTER: код -> строка целиком."""
+    items: dict[str, str] = {}
+    for line in normalize_text(body).split("\n"):
+        m = re.match(r"^-\s+([GNIM][0-9]+)\b", line.strip())
+        if m:
+            items.setdefault(m.group(1), line.strip())
+    return items
+
+
+def _started_key(value: str) -> datetime:
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return datetime.min.replace(tzinfo=timezone.utc)
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def list_handoffs(handoff_dir: Path) -> list[tuple[Path, dict[str, object], str]]:
+    """Handoff с корректным frontmatter: по started_at, затем по имени."""
+    found: list[tuple[datetime, str, Path, dict[str, object], str]] = []
+    if not handoff_dir.is_dir() or is_reparse_point(handoff_dir):
+        return []
+    for p in handoff_dir.glob("*.md"):
+        if not p.is_file() or is_reparse_point(p):
+            continue
+        raw = read_text_safe(p)
+        if raw is None:
+            continue
+        fm, body, err = parse_frontmatter(raw)
+        if err or fm is None:
+            continue
+        found.append((_started_key(str(fm.get("started_at", ""))), p.stem, p, fm, body))
+    found.sort(key=lambda item: (item[0], item[1]))
+    return [(p, fm, body) for _, _, p, fm, body in found]
 
 
 def sha256_text(text: str) -> str:

@@ -1,4 +1,6 @@
 {
+  "schema": 1,
+  "project": "synth-bench",
   "id": "synth-bench",
   "name": "Synthetic Context & Model Swap Benchmark",
   "status": "active",

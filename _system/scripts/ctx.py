@@ -16,11 +16,16 @@ from store_common import (
     TASK_ID_RE,
     acquire_subproject_lock,
     atomic_write_text,
+    charter_items,
     compute_baseline_sha256,
     configure_utf8_stdio,
+    is_none_line,
     is_reparse_point,
+    list_handoffs,
     normalize_text,
     parse_frontmatter,
+    parse_sections,
+    parse_verdict,
     safe_resolve_inside,
 )
 
@@ -28,7 +33,10 @@ MAX_PACKAGE_CHARS = 12000
 
 
 def _read_md(path: Path) -> tuple[dict[str, object], str]:
-    raw = path.read_text(encoding="utf-8")
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"E01: {path.name}: не UTF-8") from exc
     fm, body, err = parse_frontmatter(raw)
     if err or fm is None:
         raise ValueError(f"{path}: {err or 'E01'}")
@@ -53,84 +61,17 @@ def _extract_section(body: str, heading: str) -> str:
     return "\n".join(out).strip()
 
 
-def _extract_g_items(charter_body: str) -> list[str]:
-    items: list[str] = []
-    for line in normalize_text(charter_body).split("\n"):
-        s = line.strip()
-        if re.match(r"^-\s+G[0-9]+\b", s):
-            items.append(s)
-    return items
-
-
 def _compact_sections(body: str, filter_ok_verdicts: bool) -> str:
-    lines = normalize_text(body).split("\n")
-    sections: list[tuple[str, list[str]]] = []
-    cur_title: str | None = None
-    cur_lines: list[str] = []
-    for line in lines:
-        if line.startswith("## "):
-            if cur_title is not None:
-                sections.append((cur_title, cur_lines))
-            cur_title = line.strip()
-            cur_lines = []
-        elif cur_title is not None:
-            cur_lines.append(line)
-    if cur_title is not None:
-        sections.append((cur_title, cur_lines))
-
+    """Убирает пустые разделы, строки «нет» и (для сверки) вердикты ok."""
     kept: list[str] = []
-    for title, sec_lines in sections:
-        cleaned = [l.rstrip() for l in sec_lines if l.strip()]
-        if not cleaned:
-            continue
-        if len(cleaned) == 1 and cleaned[0].lstrip("- ").strip().lower() in {"нет", "none", "—", "-"}:
-            continue
+    for title, lines in parse_sections(body):
+        cleaned = [l.rstrip() for l in lines if l.strip() and not is_none_line(l)]
         if filter_ok_verdicts and title == "## Сверка":
-            filtered: list[str] = []
-            for item in cleaned:
-                low = item.lower()
-                if "ok" in low and not any(k in low for k in ("отклонение", "нужно решение", "не-ok", "fail")):
-                    continue
-                filtered.append(item)
-            if not filtered:
-                continue
-            kept.append(title)
-            kept.extend(filtered)
-        else:
+            cleaned = [l for l in cleaned if (parse_verdict(l) or ("", "", ""))[1] != "ok"]
+        if cleaned:
             kept.append(title)
             kept.extend(cleaned)
     return "\n".join(kept).strip()
-
-
-def _find_latest_handoff(handoff_dir: Path, task_id: str | None) -> Path | None:
-    if not handoff_dir.exists() or is_reparse_point(handoff_dir):
-        return None
-    candidates: list[tuple[str, str, Path]] = []
-    for p in handoff_dir.glob("*.md"):
-        if not p.is_file() or is_reparse_point(p):
-            continue
-        try:
-            fm, _ = _read_md(p)
-        except ValueError:
-            continue
-        if task_id and str(fm.get("task", "")).strip() != task_id:
-            continue
-        started = str(fm.get("started_at", "")).strip()
-        candidates.append((started, p.name, p))
-    if not candidates and task_id:
-        for p in handoff_dir.glob("*.md"):
-            if not p.is_file() or is_reparse_point(p):
-                continue
-            try:
-                fm, _ = _read_md(p)
-            except ValueError:
-                continue
-            started = str(fm.get("started_at", "")).strip()
-            candidates.append((started, p.name, p))
-    if not candidates:
-        return None
-    candidates.sort(key=lambda item: (item[0], item[1]))
-    return candidates[-1][2]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -228,13 +169,18 @@ def main(argv: list[str] | None = None) -> int:
                 print("E06: хеш baseline не совпал при version > 0", file=sys.stderr)
                 return EXIT_HASH
 
-            g_items: list[str] = []
-            if charter_path.exists() and not is_reparse_point(charter_path):
-                try:
-                    _, charter_body = _read_md(charter_path)
-                    g_items = _extract_g_items(charter_body)
-                except ValueError:
-                    pass
+            if not charter_path.is_file() or is_reparse_point(charter_path):
+                _cleanup_cache()
+                print("E01: отсутствует baseline/CHARTER.md", file=sys.stderr)
+                return EXIT_ERROR
+            try:
+                _, charter_body = _read_md(charter_path)
+            except ValueError as exc:
+                _cleanup_cache()
+                print(str(exc), file=sys.stderr)
+                return EXIT_ERROR
+            items = charter_items(charter_body)
+            g_items = [line for code, line in items.items() if code.startswith("G")]
 
             tasks_dir = sub_dir / "tasks"
             handoff_dir = sub_dir / "handoff"
@@ -309,6 +255,15 @@ def main(argv: list[str] | None = None) -> int:
                         sec5_lines.append(f"{field}: {val.strip()}")
                 if tbody:
                     sec5_lines.append(tbody)
+                codes: list[str] = []
+                for field in ("serves", "constraints"):
+                    val = tfm.get(field)
+                    if isinstance(val, list):
+                        codes.extend(str(x).strip() for x in val)
+                texts = [items.get(c, f"- {c}: (нет в CHARTER)") for c in dict.fromkeys(codes) if c and not c.startswith("G")]
+                if texts:
+                    sec5_lines.append("Пункты линии:")
+                    sec5_lines.extend(texts)
                 rif = tfm.get("read_if_needed")
                 if isinstance(rif, list):
                     read_if_needed_refs = [str(x).strip() for x in rif if str(x).strip()]
@@ -334,24 +289,27 @@ def main(argv: list[str] | None = None) -> int:
                     comp_s = _compact_sections(sbody, filter_ok_verdicts=False)
                     if comp_s:
                         sec6_lines.append(comp_s)
-                except ValueError:
-                    pass
+                except ValueError as exc:
+                    _cleanup_cache()
+                    print(str(exc), file=sys.stderr)
+                    return EXIT_ERROR
             sec6 = "\n".join(sec6_lines)
 
             sec7_lines = ["## 7. Handoff"]
-            latest_ho = _find_latest_handoff(handoff_dir, args.task_id)
-            if latest_ho is not None:
-                try:
-                    hfm, hbody = _read_md(latest_ho)
-                    for hfield in ("result", "agent", "commit", "started_at"):
-                        hval = str(hfm.get(hfield, "")).strip()
-                        if hval:
-                            sec7_lines.append(f"{hfield}: {hval}")
-                    comp_h = _compact_sections(hbody, filter_ok_verdicts=True)
-                    if comp_h:
-                        sec7_lines.append(comp_h)
-                except ValueError:
-                    pass
+            handoffs = list_handoffs(handoff_dir)
+            own = [h for h in handoffs if args.task_id and str(h[1].get("task", "")).strip() == args.task_id]
+            chosen = own or handoffs
+            if chosen:
+                _, hfm, hbody = chosen[-1]
+                if args.task_id and not own:
+                    sec7_lines.append(f"задача handoff: {str(hfm.get('task', '')).strip()}")
+                for hfield in ("result", "agent", "commit", "started_at"):
+                    hval = str(hfm.get(hfield, "")).strip()
+                    if hval:
+                        sec7_lines.append(f"{hfield}: {hval}")
+                comp_h = _compact_sections(hbody, filter_ok_verdicts=True)
+                if comp_h:
+                    sec7_lines.append(comp_h)
             sec7 = "\n".join(sec7_lines)
 
             sec8_lines = ["## 8. Запросы и ссылки"]
@@ -397,7 +355,11 @@ def main(argv: list[str] | None = None) -> int:
                             cdesc = str(cfm.get("description", "")).strip()
                             clen = len(normalize_text(cbody))
                             cver = cfm.get("version", "")
-                            sec8_lines.append(f"- shared/contracts/{c_name}.md (v{cver}), {cdesc}, {clen}")
+                            used = c_item.partition("@")[2]
+                            lag = ""
+                            if used.isdigit() and str(cver).isdigit() and int(used) < int(str(cver)):
+                                lag = f", отставание: используется v{used}"
+                            sec8_lines.append(f"- shared/contracts/{c_name}.md (v{cver}{lag}), {cdesc}, {clen}")
                         except ValueError:
                             pass
             sec8 = "\n".join(sec8_lines)

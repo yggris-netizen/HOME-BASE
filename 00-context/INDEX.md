@@ -6,7 +6,7 @@ author: ai
 updated: 2026-12-13
 ---
 - [[00-context/STACK.md]] — Железо, ОС, инструменты, языки и предпочтения пользователя
-- [[00-context/STATE.md]] — Текущее состояние хранилища по этапам и блокерам
+- [[00-context/STATE.md]] — Текущее состояние хранилища: фокус, блокеры, следующий шаг
 - [[10-notes/ai-providers-setup.md]] — Справочник переменных окружения и эндпоинтов облачных и локальных провайдеров ИИ
 - [[10-notes/excel-razor-portable-and-engine.md]] — Устройство автономной USB-сборки excel-razor (PYTHONHOME, изоляция, tkinter) и конвейер сверки .xlsx в памяти
 - [[10-notes/home-base-setup.md]] — Базовая конфигурация и окружение хранилища HOME-BASE
@@ -41,6 +41,7 @@ updated: 2026-12-13
 - [[30-projects/synth-bench/sub/runner/CARD.md]] — Карточка подпроекта runner для проверки сессий и смен моделей
 - [[30-projects/synth-bench/sub/runner/STATE.md]] — Текущее состояние подпроекта runner и параметры бенчмарка
 - [[30-projects/synth-bench/sub/runner/knowledge/model-matrix.md]] — Профили поведения моделей и формулы расчёта экономии токенов
+- [[60-journal/HISTORY.md]] — Журнал сессий ИИ-агентов (только дописывается)
 - [[inbox/2026-12-12-hb-mcp-server-session-summary.md]] — Фиксация результатов сессии по hb-mcp-server — Этап 8, тесты, STDIO-конфигурация и матрица клиентов
 - [[inbox/2026-12-12-hb-mcp-server-stage8-session.md]] — Черновик результатов сессии Этапа 8 hb-mcp-server, тестов и STDIO-конфигурации
 - [[inbox/TZ-context-store-v1.2.md]] — Техническое задание на построение и проверку базы контекста

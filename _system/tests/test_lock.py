@@ -56,6 +56,8 @@ class LockTests(unittest.TestCase):
             finally:
                 proc1.kill()
                 proc1.wait(timeout=5)
+                proc1.stdout.close()
+                proc1.stderr.close()
 
             with acquire_subproject_lock(sub_dir, attempts=3, delay_sec=0.05):
                 pass
@@ -75,6 +77,8 @@ class LockTests(unittest.TestCase):
             finally:
                 proc2.kill()
                 proc2.wait(timeout=5)
+                proc2.stdout.close()
+                proc2.stderr.close()
 
 
 if __name__ == '__main__':

@@ -12,6 +12,7 @@ from store_common import (
     is_forbidden_rel_path,
     is_reparse_point,
     parse_frontmatter,
+    read_text_safe,
 )
 
 SCAN_DIRS = [
@@ -59,7 +60,10 @@ def main(argv: list[str] | None = None) -> int:
             is_sub_hist = "/sub/" in rel and md.name == "HISTORY.md"
             if _should_skip(rel, is_sub_hist):
                 continue
-            fm, _, err = parse_frontmatter(md.read_text(encoding="utf-8"))
+            raw = read_text_safe(md)
+            if raw is None:
+                continue
+            fm, _, err = parse_frontmatter(raw)
             if err or not fm:
                 continue
             desc = str(fm.get("description", "")).strip()

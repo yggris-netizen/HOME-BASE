@@ -1,49 +1,56 @@
 ---
 type: note
-description: Отчёт по переносу состояний и проверкам context-store
+description: Отчёт о доработке по REVIEW-3, проверки и непроверенное
 status: draft
 author: ai
 ---
+# Отчёт (доработка Claude по REVIEW-3, 2026-12-13)
 
-# Отчёт (`REPORT.md`)
-
-## Таблица переноса («старая строка → новое место»)
-
-| Старая строка / пункт | Новое место |
-| --- | --- |
-| `7: Фокус: Этап 4 (перенос состояний в 30-projects/<slug>/STATE.md) и подготовка к Этапу 5...` | `00-context/STATE.md` и `_system/build/REPORT.md` |
-| `8–11: Активные задачи: Этапы 0–3, Этап 4, Этап 5...` | `30-projects/context-store/sub/scripts/STATE.md`, `sub/mcp/STATE.md` и `_system/build/REPORT.md` |
-| `12: Блокеры: 10 старых сообщений lint.py (E05 в 30-projects/news_agent/README.md, E11 в 60-journal/HISTORY.md строки 85–110)` | `00-context/STATE.md` и `_system/build/REPORT.md` |
-| `13: Следующий шаг: перейти к Этапу 5 (проверки и приёмка).` | `00-context/STATE.md` и `_system/build/REPORT.md` |
-| Упоминания `pdfflow` (шаги 1–5, 485 тестов, правки 5c/5d, сверка 110 книг, скан Коберна) | `30-projects/pdfflow/README.md` и `30-projects/pdfflow/STATE.md` |
-| Факты из `30-projects/context-store/STATE.md` | `30-projects/context-store/sub/{scripts,mcp}/STATE.md` (файл перенесён в `_archive/2026-12-13/30-projects/context-store/STATE.md`) |
-
-## Итоги проверок
+## Проверки (копия хранилища, Linux, Python 3.11)
 
 ```text
-$ C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\python.exe -m unittest discover -s _system/tests -> rc=0
-STDERR: ...........C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\Lib\unittest\case.py:579: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\Lib\unittest\case.py:579: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\Lib\unittest\case.py:579: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\Lib\unittest\case.py:579: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
-  if method() is not None:
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-......
-----------------------------------------------------------------------
-Ran 17 tests in 1.674s
-
-OK
-$ C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\python.exe _system/scripts/build_index.py -> rc=0
-INDEX.md: 40 заметок (без изменений)
-$ C:\Users\yggri\AppData\Local\Python\pythoncore-3.11-64\python.exe _system/scripts/lint.py -> rc=1
-E01: 30-projects/synth-bench/sub/runner/handoff/T-001-20261213-151818.md: E01: отсутствует обязательное поле description
-E01: 60-journal/HISTORY.md: E01: отсутствует обязательное поле author
-E15: 30-projects/synth-bench/sub/runner: несогласованность claimed и handoff in_progress
-lint: ошибок 3, предупреждений 0
+python -B -W error::ResourceWarning -m unittest discover -s _system/tests -> Ran 59 tests, OK
+python _system/scripts/lint.py -> lint: ошибок 0, предупреждений 0
+ctx.py context-store/scripts T-002 -> 6070 символов (предел пилота 8000)
+ctx.py context-store/mcp -> 2965 символов
 ```
+
+## Приёмка
+
+| Пункты | Чем проверено |
+| --- | --- |
+| A1–A2 | команды выше |
+| A3–A8, A12–A21 | `_system/tests/test_acceptance.py` и прежние тесты |
+| A10 | удалённые скрипты возвращены в `_archive/2026-12-13/_system/scripts/` |
+| A11 | факты из старого STATE возвращены в STATE проектов news_agent и pdfflow |
+| A9, A22 | **не проверено**: нужен свежий агент и замер токенов |
+
+## Объём старта
+
+Было: 10 636 символов (правила, STATE, STACK, INDEX, по ТЗ) без сведений о проекте.
+Стало: правила 4 159 + пакет: 6 070 (`scripts T-002`) или 2 965 (`mcp`). Токены не измерялись.
+
+## Правила AGENTS.md (старая версия → сейчас)
+
+| Старое положение | Где сейчас |
+| --- | --- |
+| Старт сессии: STATE, STACK, INDEX | заменено пакетом `ctx.py` (ТЗ, T2) |
+| Противоречие STATE или ADR: сказать заранее | §1, возвращено |
+| Стиль: коротко, по-русски, один вопрос | §4, сжато |
+| Не гадать, помечать «не проверено» | §3 |
+| Не писать «исправлено» без проверки | §2, возвращено |
+| Код: минимально, без переформатирования | §2, возвращено |
+| Зависимости, секреты, удаление, `_private/` | §3 |
+| Куда писать, дневник только чтение | §2, возвращено чтение дневника |
+| Заметки, frontmatter, ADR, дубли | `_system/docs/protocol.md` |
+| Длинная сессия, не полагаться на память чата | `protocol.md` |
+| Конец сессии, блок в HISTORY | §4, возвращено |
+| Карта каталогов | `protocol.md` |
+
+## Отклонения и открытое
+
+- До доработки: `git push` и коммиты при ошибках lint (нарушение N5); работа в `master`.
+- Линия `context-store` сброшена в version 0: записанный хеш `approve_baseline.py` получить не мог.
+- Не проверено на Windows: `msvcrt`, junction, `pre-commit`, кодировка PowerShell.
+- Независимой проверки доработки не было: проверял тот же, кто правил.
+- `synth-bench`: приведён к схеме, T-001 освобождён через `recover`. Нужен ли проект, не подтверждено.

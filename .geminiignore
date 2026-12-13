@@ -3,3 +3,5 @@ _archive/
 _system/assets/
 .obsidian/
 .trash/
+.env
+.env.*

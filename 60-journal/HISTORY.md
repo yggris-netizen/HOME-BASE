@@ -134,3 +134,9 @@ ews_agent и обновлено текущее состояние STATE.md.
 - Файлы: `00-context/STATE.md`, `60-journal/HISTORY.md`, `00-context/INDEX.md`.
 - Решения: выполнять блоки работ и фиксацию в Git без лишних промежуточных остановок.
 - Открыто: следующие разделы ТЗ.
+
+## 2026-12-13 12:53 — Gemini — Этап 0: PROGRESS.md и настройки доступа (0.0, 0.4)
+- Сделано: создан `_system/build/PROGRESS.md`, добавлены правила `.env` в `.claude/settings.json` и `.geminiignore`.
+- Файлы: `_system/build/PROGRESS.md`, `.claude/settings.json`, `.geminiignore`, `00-context/STATE.md`, `60-journal/HISTORY.md`, `00-context/INDEX.md`.
+- Решения: фиксировать прогресс Этапа 0 в `_system/build/PROGRESS.md` и закрыть правила доступа 0.4.
+- Открыто: замер токенов в новой сессии и переход к Этапу 1.

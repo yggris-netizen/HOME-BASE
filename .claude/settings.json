@@ -4,7 +4,10 @@
       "Read(./_private/**)",
       "Read(./_archive/**)",
       "Read(./_system/assets/**)",
-      "Read(./.obsidian/**)"
+      "Read(./.obsidian/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./.env*)"
     ]
   }
 }

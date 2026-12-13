@@ -152,3 +152,9 @@ ews_agent и обновлено текущее состояние STATE.md.
 - Файлы: `_system/scripts/`, `_system/tests/`, `.githooks/pre-commit`, `AGENTS.md`, `00-context/STATE.md`, `30-projects/`.
 - Решения: линия context-store сброшена в version 0 до утверждения человеком.
 - Открыто: проверки на Windows, A9, A22; нужен ли synth-bench.
+
+## 2026-12-13 22:02 — Claude — Приёмка A9
+- Сделано: холодный старт пройден; пакет показывает отправителя запроса и помечает прошлый handoff.
+- Файлы: `_system/scripts/ctx.py`, `_system/tests/`, `_system/build/REPORT.md`, `30-projects/context-store/`, `00-context/STATE.md`.
+- Решения: T-002 закрыта как partial: токены не измерялись.
+- Открыто: REQ-0001, A22, synth-bench.

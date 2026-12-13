@@ -296,6 +296,18 @@ class PackTests(Base):
         self.assertNotIn("I1: ok", out)
         self.assertNotIn("- нет", out)
 
+    def test_request_shows_sender(self) -> None:
+        write(self.v / "30-projects/demo/shared/requests/REQ-0001-x.md",
+              fm("request", "from: web\nto: core\nstate: open\n", desc="нужен экспорт"))
+        self.assertIn("REQ-0001-x от web, ждёт ответа: нужен экспорт", self.call(ctx, "demo/core")[1])
+
+    def test_finished_handoff_is_marked_as_past(self) -> None:
+        self.start()
+        self.assertNotIn("прошлой сессии", self.call(ctx, "demo/core", "T-001")[1])
+        self.fill()
+        self.finish("partial")
+        self.assertIn("прошлой сессии", self.call(ctx, "demo/core", "T-001")[1])
+
     def test_a3_deterministic(self) -> None:
         self.start()
         first = self.run_script("ctx.py", "demo/core", "T-001")

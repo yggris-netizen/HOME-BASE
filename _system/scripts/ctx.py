@@ -301,6 +301,8 @@ def main(argv: list[str] | None = None) -> int:
             chosen = own or handoffs
             if chosen:
                 _, hfm, hbody = chosen[-1]
+                if str(hfm.get("result", "")).strip() != "in_progress":
+                    sec7_lines[0] = "## 7. Handoff прошлой сессии (при расхождении верен STATE)"
                 if args.task_id and not own:
                     sec7_lines.append(f"задача handoff: {str(hfm.get('task', '')).strip()}")
                 for hfield in ("result", "agent", "commit", "started_at"):
@@ -327,10 +329,11 @@ def main(argv: list[str] | None = None) -> int:
                         m_num = re.search(r"([0-9]+)", rp.stem)
                         num = int(m_num.group(1)) if m_num else 999999
                         desc = str(rfm.get("description", "")).strip()
-                        open_reqs.append((num, rp.stem, desc))
+                        sender = str(rfm.get("from", "")).strip()
+                        open_reqs.append((num, rp.stem, f"от {sender}, ждёт ответа: {desc}"))
                 open_reqs.sort(key=lambda x: (x[0], x[1]))
                 for _, stem, desc in open_reqs:
-                    sec8_lines.append(f"- запрос {stem}: {desc}")
+                    sec8_lines.append(f"- запрос {stem} {desc}")
 
             for rel_ref in read_if_needed_refs:
                 target_p = safe_resolve_inside(proj_dir, rel_ref)

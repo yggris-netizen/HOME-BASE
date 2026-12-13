@@ -6,13 +6,13 @@ author: ai
 ---
 # Отчёт (доработка Claude по REVIEW-3, 2026-12-13)
 
-## Проверки (копия хранилища, Linux, Python 3.11)
+## Проверки (Linux на копии и Windows на хранилище, Python 3.11)
 
 ```text
-python -B -W error::ResourceWarning -m unittest discover -s _system/tests -> Ran 59 tests, OK
+python -B -W error::ResourceWarning -m unittest discover -s _system/tests -> Ran 61 tests, OK
 python _system/scripts/lint.py -> lint: ошибок 0, предупреждений 0
-ctx.py context-store/scripts T-002 -> 6070 символов (предел пилота 8000)
-ctx.py context-store/mcp -> 2965 символов
+ctx.py context-store/scripts T-002 -> около 4000 символов (предел пилота 8000)
+ctx.py context-store/mcp -> около 1900 символов
 ```
 
 ## Приёмка
@@ -23,12 +23,13 @@ ctx.py context-store/mcp -> 2965 символов
 | A3–A8, A12–A21 | `_system/tests/test_acceptance.py` и прежние тесты |
 | A10 | удалённые скрипты возвращены в `_archive/2026-12-13/_system/scripts/` |
 | A11 | факты из старого STATE возвращены в STATE проектов news_agent и pdfflow |
-| A9, A22 | **не проверено**: нужен свежий агент и замер токенов |
+| A9 | холодный старт в пустом чате: названы все восемь пунктов, выдуманного нет. Замечания: модель приняла входящий запрос REQ-0001 за исходящий и увидела два разных следующих шага (STATE и старый handoff); оба исправлены в сборке и STATE |
+| A22 | объём в пределе; **токены не измерялись** |
 
 ## Объём старта
 
 Было: 10 636 символов (правила, STATE, STACK, INDEX, по ТЗ) без сведений о проекте.
-Стало: правила 4 159 + пакет: 6 070 (`scripts T-002`) или 2 965 (`mcp`). Токены не измерялись.
+Стало (правила 2 672 + пакет): 6 651 для `scripts T-002`, 4 539 для `mcp`. Прежние цифры были в байтах.
 
 ## Правила AGENTS.md (старая версия → сейчас)
 
@@ -51,6 +52,6 @@ ctx.py context-store/mcp -> 2965 символов
 
 - До доработки: `git push` и коммиты при ошибках lint (нарушение N5); работа в `master`.
 - Линия `context-store` сброшена в version 0: записанный хеш `approve_baseline.py` получить не мог.
-- Не проверено на Windows: `msvcrt`, junction, `pre-commit`, кодировка PowerShell.
+- Windows: тесты и `pre-commit` пройдены 2026-12-13 (коммит 28b2c62).
 - Независимой проверки доработки не было: проверял тот же, кто правил.
 - `synth-bench`: приведён к схеме, T-001 освобождён через `recover`. Нужен ли проект, не подтверждено.

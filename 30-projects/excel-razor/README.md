@@ -18,13 +18,14 @@ sources: C:\Users\yggri\Projects\excel-razor, G:\ExcelRazorPortable
 - src/excel_razor/aligner.py — сопоставление строк по ключевым столбцам (--key-cols).
 - src/excel_razor/comparator.py — сравнение значений ячеек и фиксация расхождений.
 - src/excel_razor/reporter.py — выгрузка отчёта в .xlsx («Свод изменений», «Требуют проверки») и .json.
-- src/excel_razor/gui.py — автономный интерфейс на 	kinter с обработкой в памяти и ручным сохранением результата.
+- src/excel_razor/gui.py — автономный интерфейс на tkinter с обработкой в памяти и ручным сохранением результата.
 - scripts/build_portable_usb.ps1 — сборка автономного пакета на флешку (G:\ExcelRazorPortable).
 
 ## Статус
-- Реализовано ядро сверки, CLI и графический интерфейс на 	kinter.
+- Реализовано ядро сверки, CLI и графический интерфейс на tkinter.
 - Собрана автономная портативная версия в G:\ExcelRazorPortable со встроенным Python 3.11, openpyxl и et_xmlfile.
 
 ## Следующие шаги
-- Зафиксировать в scripts/build_portable_usb.ps1 копирование DLLs, 	cl\tk8.6 и библиотек через obocopy.
+- Зафиксировать в scripts/build_portable_usb.ps1 копирование DLLs, tcl\tk8.6 и библиотек через 
+obocopy.
 - Прогнать тесты pytest в C:\Users\yggri\Projects\excel-razor и зафиксировать релизный коммит.

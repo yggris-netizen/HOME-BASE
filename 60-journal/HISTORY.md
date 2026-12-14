@@ -158,3 +158,9 @@ ews_agent и обновлено текущее состояние STATE.md.
 - Файлы: `_system/scripts/ctx.py`, `_system/tests/`, `_system/build/REPORT.md`, `30-projects/context-store/`, `00-context/STATE.md`.
 - Решения: T-002 закрыта как partial: токены не измерялись.
 - Открыто: REQ-0001, A22, synth-bench.
+
+## 2026-12-14 04:39 — Claude — synth-bench в архив
+- Сделано: проект перенесён по решению пользователя.
+- Файлы: `_archive/2026-12-13/30-projects/synth-bench/`, `00-context/STATE.md`, `00-context/INDEX.md`.
+- Решения: синтетический стенд не нужен.
+- Открыто: REQ-0001, A22.

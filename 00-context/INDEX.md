@@ -3,7 +3,7 @@ type: map
 description: Индекс заметок и документов хранилища
 status: draft
 author: ai
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 - [[00-context/STACK.md]] — Железо, ОС, инструменты, языки и предпочтения пользователя
 - [[00-context/STATE.md]] — Текущее состояние хранилища: фокус, блокеры, следующий шаг
@@ -35,12 +35,6 @@ updated: 2026-12-13
 - [[30-projects/news_agent/STATE.md]] — Состояние проекта news_agent (проект без project.json)
 - [[30-projects/pdfflow/README.md]] — Паспорт проекта pdfflow (обработка PDF, оглавления и сверка книг)
 - [[30-projects/pdfflow/STATE.md]] — Состояние проекта pdfflow по записям состояния и сверки книг
-- [[30-projects/synth-bench/README.md]] — Синтетический тестовый проект проверки сессий, смен моделей и контекста
-- [[30-projects/synth-bench/baseline/ARCHITECTURE.md]] — Границы проекта и схема потоков контекста при смене моделей
-- [[30-projects/synth-bench/baseline/CHARTER.md]] — Цели, инварианты и критерии успеха бенчмарка synth-bench
-- [[30-projects/synth-bench/sub/runner/CARD.md]] — Карточка подпроекта runner для проверки сессий и смен моделей
-- [[30-projects/synth-bench/sub/runner/STATE.md]] — Текущее состояние подпроекта runner и параметры бенчмарка
-- [[30-projects/synth-bench/sub/runner/knowledge/model-matrix.md]] — Профили поведения моделей и формулы расчёта экономии токенов
 - [[60-journal/HISTORY.md]] — Журнал сессий ИИ-агентов (только дописывается)
 - [[inbox/2026-12-12-hb-mcp-server-session-summary.md]] — Фиксация результатов сессии по hb-mcp-server — Этап 8, тесты, STDIO-конфигурация и матрица клиентов
 - [[inbox/2026-12-12-hb-mcp-server-stage8-session.md]] — Черновик результатов сессии Этапа 8 hb-mcp-server, тестов и STDIO-конфигурации

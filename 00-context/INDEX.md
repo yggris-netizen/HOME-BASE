@@ -29,6 +29,7 @@ updated: 2026-12-14
 - [[30-projects/context-store/sub/scripts/CARD.md]] — Скрипты управления пакетами контекста, задачами, проверкой и релизом
 - [[30-projects/context-store/sub/scripts/STATE.md]] — Состояние подпроекта scripts
 - [[30-projects/context-store/sub/scripts/knowledge/frontmatter.md]] — Грамматика YAML frontmatter по разделу 5.1 ТЗ
+- [[30-projects/context-store/user-guide.md]] — Инструкция пользователя: проект от начала до конца, сессии, замена ИИ-модели без потери контекста
 - [[30-projects/excel-razor/README.md]] — Обзор утилиты детерминированной сверки таблиц Excel (excel-razor), модули, автономный USB-режим и статус
 - [[30-projects/excel-razor/STATE.md]] — Состояние проекта excel-razor (проект без project.json)
 - [[30-projects/news_agent/README.md]] — Обзор проекта Геополитрук (news_agent): Telegram-бот для разбора YouTube-роликов, диаризации спикеров и извлечения прогнозов.

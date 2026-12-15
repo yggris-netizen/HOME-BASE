@@ -409,8 +409,11 @@ def info(data):
         if (root / rel).exists():
             lines = (root / rel).read_text(encoding="utf-8-sig", errors="replace").splitlines()
             parts.append("\n".join(lines if rel == "STATUS.md" else lines[-3:]))
+    tail = lambda rel, n: "\n".join((root / rel).read_text(encoding="utf-8-sig", errors="replace").splitlines()[-n:]) \
+        if (root / rel).exists() else ""
     return {"text": "\n\n".join(parts), "folders": folders, "model": last_model(key),
-            "group": group or "", "neighbours": neighbours(key)}
+            "group": group or "", "neighbours": neighbours(key), "path": str(root),
+            "requests": len(requests_for(key)), "status": tail("STATUS.md", 12), "handoff": tail("HANDOFF.md", 4)}
 
 
 def read_block(label, path):

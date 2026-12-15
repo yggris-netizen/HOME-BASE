@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастерская</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 16px; font: 16px/1.45 "Segoe UI", system-ui, sans-serif; background: #f3f4f6; color: #16181d }
+  main { max-width: 860px; margin: 0 auto }
+  section { background: #fff; border: 1px solid #d9dce1; border-radius: 10px; padding: 16px; margin-bottom: 14px }
+  h1 { font-size: 22px; margin: 0 0 14px } h2 { font-size: 17px; margin: 0 0 10px }
+  summary { cursor: pointer; font-weight: 600; margin-bottom: 8px }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px }
+  select, input, textarea, button { font: inherit; padding: 8px 12px; border: 1px solid #b9bec7; border-radius: 7px; background: #fff; color: inherit }
+  input, select { flex: 1; min-width: 200px } textarea { width: 100%; min-height: 110px; font: 13px/1.4 Consolas, monospace }
+  button { cursor: pointer } button.main { background: #1d4ed8; border-color: #1d4ed8; color: #fff }
+  button:disabled { opacity: .45; cursor: default }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.45 Consolas, monospace }
+  #outbox { max-height: 60vh; overflow: auto }
+  .bad { border-color: #c0392b; background: #fdf0ee } .good { border-color: #2e7d32; background: #eff8ef }
+  small { color: #5b616b }
+</style>
+</head>
+<body>
+<main>
+<h1>Мастерская</h1>
+
+<section>
+  <h2>Проект</h2>
+  <div class="row"><select id="project"></select><button id="code">Открыть в VS Code</button></div>
+  <div class="row"><select id="model"></select><button id="chat">Открыть чат модели</button></div>
+  <details>
+    <summary>Новый или существующий проект</summary>
+    <div class="row"><input id="newname" placeholder="Название нового проекта"><button id="new">Создать</button></div>
+    <div class="row"><input id="path" placeholder="Полный путь к существующей папке"><button id="connect">Подключить</button></div>
+  </details>
+</section>
+
+<section>
+  <details>
+    <summary>Большой проект из нескольких подпроектов</summary>
+    <div class="row"><input id="gname" placeholder="Название большого проекта"><button id="newgroup">Создать</button></div>
+    <div class="row"><select id="group"></select></div>
+    <div class="row"><input id="subname" placeholder="Название нового подпроекта"><button id="newsub">Добавить подпроект</button></div>
+    <div class="row"><input id="subpath" placeholder="Или полный путь к существующему проекту"><button id="join">Включить</button></div>
+    <div class="row"><button id="include">Включить выбранный проект в этот большой проект</button><button id="detach">Выделить выбранный подпроект в отдельный проект</button></div>
+    <small>У каждого подпроекта своя память и своё сохранение. Общее (цель, архитектура, общие контракты, запросы) лежит в «общее».</small>
+  </details>
+</section>
+
+<section>
+  <h2>1. Задача в веб-чат</h2>
+  <div class="row"><select id="folder"></select><input id="task" placeholder="Задача (пусто — «Продолжи работу.»)"></div>
+  <button class="main" id="pack">Скопировать пакет</button>
+  <small>Размер пакета подбирается под модель. В пакет входят общее и контракты соседей (только чтение). Затем: новый чат, Ctrl+V, отправить.</small>
+</section>
+
+<section>
+  <h2>2. Ответ чата</h2>
+  <textarea id="answer" placeholder="Нажмите «Копировать» на блоке кода в чате и вставьте сюда (Ctrl+V)"></textarea>
+  <div class="row"><button class="main" id="plan">Показать изменения</button><button id="write" disabled>Применить</button></div>
+</section>
+
+<section>
+  <h2>3. Сохранить</h2>
+  <div class="row"><input id="note" placeholder="Что сделано и что дальше"><button class="main" id="save">Сохранить</button><button id="check">Только проверить</button></div>
+</section>
+
+<section>
+  <details>
+    <summary>Связи между подпроектами</summary>
+    <div class="row"><select id="to"></select></div>
+    <div class="row"><input id="reqtext" placeholder="Что нужно от соседа"><button id="request">Отправить запрос</button></div>
+    <div class="row"><button id="closereq">Закрыть запросы к этому проекту</button><button id="accept">Принять изменения контрактов</button><button id="checkgroup">Проверить весь большой проект</button></div>
+    <small>«Принять» нажимайте только если контракты меняли вы или согласны с изменением.</small>
+  </details>
+</section>
+
+<section id="outbox"><pre id="out">Выберите проект или создайте новый.</pre></section>
+</main>
+<script>
+const TOKEN = "__TOKEN__";
+const MODELS = __MODELS__;
+const $ = id => document.getElementById(id);
+const show = (text, ok) => {
+  $("out").textContent = text; $("outbox").className = ok === false ? "bad" : ok ? "good" : "";
+  if (ok !== undefined) $("outbox").scrollIntoView({ block: "nearest", behavior: "smooth" });
+};
+const buttons = () => [...document.querySelectorAll("button")].filter(b => b.id !== "write");
+
+async function call(action, body) {
+  buttons().forEach(b => b.disabled = true);
+  show("Выполняется…");
+  try {
+    const r = await fetch("/" + action, { method: "POST", headers: { "X-Token": TOKEN }, body: JSON.stringify(body) });
+    return await r.json();
+  } catch (e) {
+    return { ok: false, text: "Нет связи. Мастерская не запущена или остановлена. Запустите её командой в терминале и обновите страницу (F5)." };
+  } finally {
+    buttons().forEach(b => b.disabled = false);
+  }
+}
+const name = () => $("project").value;
+const stale = () => $("write").disabled = true;
+const clear = () => { $("answer").value = $("newname").value = $("path").value = $("gname").value = $("subname").value = $("subpath").value = $("reqtext").value = ""; };
+
+function fill(catalog, selected) {
+  const select = $("project");
+  select.replaceChildren();
+  const make = (label, items) => {
+    if (!items.length) return;
+    const group = document.createElement("optgroup"); group.label = label;
+    items.forEach(p => group.append(new Option(p.group ? p.key.slice(p.group.length + 1) : p.key, p.key)));
+    select.append(group);
+  };
+  catalog.groups.forEach(g => make(g, catalog.projects.filter(p => p.group === g)));
+  make("Отдельные проекты", catalog.projects.filter(p => !p.group));
+  if (selected) select.value = selected;
+  const current = $("group").value;
+  $("group").replaceChildren(...catalog.groups.map(g => new Option(g, g)));
+  if (current) $("group").value = current;
+}
+async function refresh() {
+  stale();
+  if (!name()) return;
+  const r = await call("info", { name: name() });
+  if (r.model) $("model").value = r.model;
+  if (r.group) $("group").value = r.group;
+  $("folder").replaceChildren(new Option("Весь проект", ""), ...(r.folders || []).map(f => new Option(f, f)));
+  $("to").replaceChildren(...(r.neighbours || []).map(k => new Option(k, k)));
+  show(r.text, r.ok ? undefined : false);
+}
+async function add(action, body) {
+  const r = await call(action, body);
+  if (r.ok) { fill(r.catalog, r.name); clear(); await refresh(); }
+  show(r.text, r.ok);
+}
+
+$("project").onchange = () => { clear(); refresh(); };
+$("answer").oninput = stale;
+$("new").onclick = () => add("new", { name: $("newname").value });
+$("connect").onclick = () => add("connect", { path: $("path").value });
+$("newgroup").onclick = () => add("newgroup", { name: $("gname").value });
+$("newsub").onclick = () => add("newsub", { group: $("group").value, name: $("subname").value });
+$("join").onclick = () => add("join", { group: $("group").value, path: $("subpath").value });
+$("include").onclick = () => add("include", { name: name(), group: $("group").value });
+$("detach").onclick = () => add("detach", { name: name() });
+$("chat").onclick = () => { const m = MODELS.find(x => x.name === $("model").value); if (m) window.open(m.url, "_blank"); };
+$("code").onclick = async () => { const r = await call("code", { name: name() }); show(r.text, r.ok); };
+$("pack").onclick = async () => {
+  const r = await call("pack", { name: name(), model: $("model").value, folder: $("folder").value, task: $("task").value });
+  if (!r.ok) return show(r.text, false);
+  try {
+    await navigator.clipboard.writeText(r.pack);
+    show("Пакет в буфере. Откройте новый чат, Ctrl+V, отправить.\n" + r.text, true);
+  } catch (e) {
+    show("Браузер не дал скопировать. Выделите текст ниже и нажмите Ctrl+C.\n\n" + r.pack, false);
+  }
+};
+$("plan").onclick = async () => {
+  stale();
+  const r = await call("apply", { name: name(), answer: $("answer").value });
+  show(r.text, r.ok ? undefined : false);
+  $("write").disabled = !r.ok;
+};
+$("write").onclick = async () => {
+  stale();
+  const r = await call("apply", { name: name(), answer: $("answer").value, write: true });
+  show(r.text, r.ok);
+};
+$("check").onclick = async () => { const r = await call("check", { name: name() }); show(r.text, r.ok); };
+$("save").onclick = async () => {
+  const r = await call("save", { name: name(), model: $("model").value, note: $("note").value });
+  show(r.text, r.ok);
+  if (r.ok) $("note").value = "";
+};
+$("request").onclick = async () => {
+  const r = await call("request", { name: name(), to: $("to").value, text: $("reqtext").value });
+  show(r.text, r.ok);
+  if (r.ok) $("reqtext").value = "";
+};
+$("closereq").onclick = async () => { const r = await call("closerequests", { name: name() }); show(r.text, r.ok); refresh(); };
+$("accept").onclick = async () => {
+  if (!confirm("Принять изменения контрактов этого проекта? Подтверждайте, только если вы сами их меняли или согласны с изменением.")) return;
+  const r = await call("accept", { name: name() });
+  show(r.text, r.ok);
+};
+$("checkgroup").onclick = async () => { const r = await call("checkgroup", { name: name() }); show(r.text, r.ok); };
+
+$("model").replaceChildren(...MODELS.map(m => new Option(m.name, m.name)));
+fill(__CATALOG__);
+refresh();
+</script>
+</body>
+</html>
